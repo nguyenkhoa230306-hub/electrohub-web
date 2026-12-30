@@ -10,6 +10,7 @@ export const MAX_LOCAL_FILE_SIZE_BYTES = 150 * 1024 * 1024; // Giới hạn an t
 export const DOC_TYPES = {
   'bai-giang': 'Bài giảng',
   'bai-tap': 'Bài tập',
+  'bai-tap-lon': 'Bài tập lớn',
   'de-thi': 'Đề thi',
   'bao-cao': 'Báo cáo',
   'mo-phong': 'Tài liệu tham khảo'

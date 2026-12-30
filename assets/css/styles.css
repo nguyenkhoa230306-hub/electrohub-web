@@ -1066,6 +1066,13 @@ html[data-theme="dark"] .type-pill.active {
 html[data-theme="dark"] .badge-type-bai-tap {
   color: #38bdf8;
 }
+.badge-type-bai-tap-lon {
+  background: rgba(20, 184, 166, 0.15);
+  color: #0f766e;
+}
+html[data-theme="dark"] .badge-type-bai-tap-lon {
+  color: #5eead4;
+}
 .badge-type-de-thi {
   background: var(--accent-soft);
   color: var(--accent);
