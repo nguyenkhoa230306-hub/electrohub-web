@@ -8,7 +8,6 @@
  */
 
 import {
-  DEFAULT_SUBJECTS,
   DOC_TYPES,
   MAX_FILE_SIZE_BYTES,
   PARTITION_ICONS,
@@ -60,7 +59,7 @@ const state = {
 };
 
 function getAllPartitions() {
-  return [...DEFAULT_SUBJECTS, ...state.customPartitions];
+  return [...state.customPartitions];
 }
 
 function clearInMemoryVaultData() {
@@ -284,22 +283,30 @@ async function triggerDocumentDownload(doc) {
    ========================================================================== */
 function populateSubjectDropdowns(preferredUploadSubject = null) {
   const all = getAllPartitions();
-  const prevUpload = preferredUploadSubject || dom.uploadSubject.value || all[0]?.id;
-  const prevEdit = dom.editSubject.value || all[0]?.id;
+  const prevUpload = preferredUploadSubject || dom.uploadSubject.value || all[0]?.id || '';
+  const prevEdit = dom.editSubject.value || all[0]?.id || '';
 
   const optionsHtml = all
-    .map(
-      (s) =>
-        `<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}${s.isCustom ? ' (Phân vùng riêng)' : ''}</option>`
-    )
+    .map((s) => `<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`)
     .join('');
 
-  dom.filterSubject.innerHTML = `<option value="all">Tất cả phân vùng / môn</option>${optionsHtml}`;
-  dom.uploadSubject.innerHTML = optionsHtml;
-  dom.editSubject.innerHTML = optionsHtml;
+  dom.filterSubject.innerHTML = `<option value="all">Tất cả phân vùng</option>${optionsHtml}`;
 
-  if (all.some((s) => s.id === prevUpload)) dom.uploadSubject.value = prevUpload;
-  if (all.some((s) => s.id === prevEdit)) dom.editSubject.value = prevEdit;
+  if (all.length === 0) {
+    const emptyOpt = '<option value="">-- Hãy tạo phân vùng trước --</option>';
+    dom.uploadSubject.innerHTML = emptyOpt;
+    dom.editSubject.innerHTML = emptyOpt;
+    dom.uploadSubject.disabled = true;
+    dom.editSubject.disabled = true;
+  } else {
+    dom.uploadSubject.disabled = false;
+    dom.editSubject.disabled = false;
+    dom.uploadSubject.innerHTML = optionsHtml;
+    dom.editSubject.innerHTML = optionsHtml;
+    dom.uploadSubject.value = all.some((s) => s.id === prevUpload) ? prevUpload : all[0].id;
+    dom.editSubject.value = all.some((s) => s.id === prevEdit) ? prevEdit : all[0].id;
+  }
+
   if (state.selectedSubject !== 'all' && !all.some((s) => s.id === state.selectedSubject)) {
     state.selectedSubject = 'all';
   }
@@ -357,12 +364,27 @@ function renderSubjectsGrid() {
         </svg>
       </span>
       <h3 class="subject-name">+ Tạo phân vùng mới</h3>
-      <p class="subject-desc">Thêm thư mục môn học hoặc học kỳ mới</p>
+      <p class="subject-desc">Thêm thư mục môn học hoặc học kỳ của riêng bạn</p>
     </button>
   `
     : '';
 
-  dom.subjectsGrid.innerHTML = `${cardsHtml}${addTileHtml}`;
+  if (all.length === 0 && !isOwner) {
+    dom.subjectsGrid.innerHTML = `
+      <div class="empty-state" style="grid-column: 1 / -1; margin: 0;">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h3>Các phân vùng đang ở chế độ Riêng tư</h3>
+        <p>Đăng nhập quyền Chủ sở hữu để xem hoặc tự tạo các phân vùng lưu trữ của bạn.</p>
+      </div>
+    `;
+  } else {
+    dom.subjectsGrid.innerHTML = `${cardsHtml}${addTileHtml}`;
+  }
   dom.resetSubjectBtn.hidden = state.selectedSubject === 'all';
 }
 
@@ -571,26 +593,34 @@ function syncOwnerSessionUI() {
 }
 
 function updateCommitPathPreview() {
-  const all = getAllPartitions();
-  const subject = dom.uploadSubject.value || all[0]?.id || 'co-so-dien-tu-cong-suat';
+  const subject = dom.uploadSubject.value;
   const fileName = state.selectedUploadFile
     ? sanitizeFileName(state.selectedUploadFile.name)
     : '[ten-tep]';
-  dom.commitPathPreview.textContent = `docs/${subject}/${fileName}`;
+  dom.commitPathPreview.textContent = subject
+    ? `docs/${subject}/${fileName}`
+    : `docs/[phan-vung]/${fileName}`;
 }
 
 function validateSelectedUploadFile() {
   updateCommitPathPreview();
   const session = getOwnerSession();
   const file = state.selectedUploadFile;
+  const subject = dom.uploadSubject.value;
 
   dom.uploadAlert.hidden = true;
   dom.uploadAlert.classList.remove('is-error', 'is-warning');
   dom.overwriteConfirmWrap.hidden = true;
-  dom.uploadSubmitBtn.disabled = !session;
+  dom.uploadSubmitBtn.disabled = !session || !subject;
 
-  if (!file || !session) {
-    return { valid: Boolean(session && file), duplicate: false };
+  if (!file || !session || !subject) {
+    if (session && !subject) {
+      dom.uploadAlert.hidden = false;
+      dom.uploadAlert.classList.add('is-warning');
+      dom.uploadAlertMessage.textContent =
+        'Bạn chưa có phân vùng nào. Hãy bấm "+ Tạo phân vùng mới" trước khi tải tài liệu lên.';
+    }
+    return { valid: false, duplicate: false };
   }
 
   if (file.size > MAX_FILE_SIZE_BYTES) {
@@ -602,7 +632,6 @@ function validateSelectedUploadFile() {
   }
 
   const safeName = sanitizeFileName(file.name);
-  const subject = dom.uploadSubject.value || DEFAULT_SUBJECTS[0].id;
   const expectedPath = `docs/${subject}/${safeName}`.toLowerCase();
   const duplicateDoc = state.documents.find((d) => d.filePath.toLowerCase() === expectedPath);
 
@@ -1112,6 +1141,11 @@ function bindEvents() {
     }
 
     const subject = dom.uploadSubject.value;
+    if (!subject) {
+      showToast('Vui lòng tạo ít nhất một phân vùng trước khi tải tài liệu lên.', 'warning');
+      openPartitionModal(true);
+      return;
+    }
     const type = dom.uploadType.value;
     const description =
       dom.uploadDescription.value.trim() ||

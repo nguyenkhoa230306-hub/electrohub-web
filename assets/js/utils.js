@@ -23,64 +23,7 @@ export const PARTITION_ICONS = {
   book: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`
 };
 
-export const DEFAULT_SUBJECTS = [
-  {
-    id: 'co-so-dien-tu-cong-suat',
-    name: 'Cơ sở Điện tử Công suất',
-    description: 'Biến đổi AC-DC, DC-DC, nghịch lưu và linh kiện bán dẫn công suất SCR, IGBT, MOSFET.',
-    iconSvg: PARTITION_ICONS.bolt,
-    isCustom: false
-  },
-  {
-    id: 'mach-dien',
-    name: 'Mạch điện',
-    description: 'Định luật Kirchhoff, mạch xác lập điều hòa số phức, mạch ba pha và quá trình quá độ.',
-    iconSvg: PARTITION_ICONS.wave,
-    isCustom: false
-  },
-  {
-    id: 'dien-tu-tuong-tu',
-    name: 'Điện tử tương tự',
-    description: 'Diode, phân cực BJT/FET, khuếch đại vi sai, hồi tiếp và mạch khuếch đại thuật toán Op-Amp.',
-    iconSvg: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 19 12 5 20 5 4"></polygon><line x1="2" y1="8" x2="5" y2="8"></line><line x1="2" y1="16" x2="5" y2="16"></line><line x1="19" y1="12" x2="22" y2="12"></line></svg>`,
-    isCustom: false
-  },
-  {
-    id: 'ky-thuat-so',
-    name: 'Kỹ thuật số',
-    description: 'Đại số Boole, bìa Karnaugh, cổng logic, mạch tổ hợp, Flip-Flop và máy trạng thái hữu hạn.',
-    iconSvg: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4V7h5v10h5V7h4"></path></svg>`,
-    isCustom: false
-  },
-  {
-    id: 'vi-xu-ly',
-    name: 'Vi xử lý',
-    description: 'Kiến trúc vi điều khiển, tài liệu hướng dẫn thanh ghi, ngắt, Timer, PWM và giao tiếp ngoại vi.',
-    iconSvg: PARTITION_ICONS.chip,
-    isCustom: false
-  },
-  {
-    id: 'giai-tich',
-    name: 'Giải tích',
-    description: 'Chuỗi Fourier, phép biến đổi Laplace và phương trình vi phân ứng dụng trong phân tích tín hiệu.',
-    iconSvg: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4a2 2 0 0 0-2 2l-4 12a2 2 0 0 1-2 2"></path><line x1="7" y1="12" x2="15" y2="12"></line></svg>`,
-    isCustom: false
-  },
-  {
-    id: 'dieu-khien-tu-dong',
-    name: 'Điều khiển tự động',
-    description: 'Hàm truyền đạt, khảo sát ổn định Routh-Hurwitz, giản đồ Bode và thiết kế bộ điều khiển PID.',
-    iconSvg: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"></path></svg>`,
-    isCustom: false
-  },
-  {
-    id: 'truong-dien-tu',
-    name: 'Trường điện từ',
-    description: 'Hệ phương trình Maxwell, trường tĩnh điện, từ trường dừng, ống dẫn sóng và sóng điện từ.',
-    iconSvg: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0"></path><path d="M6 12a6 6 0 0 1 12 0"></path><circle cx="12" cy="14" r="2"></circle></svg>`,
-    isCustom: false
-  }
-];
+export const DEFAULT_SUBJECTS = [];
 
 export function getSubjectById(subjectId, allPartitions = DEFAULT_SUBJECTS) {
   const found = allPartitions.find((s) => s.id === subjectId);

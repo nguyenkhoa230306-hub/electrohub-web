@@ -9,7 +9,7 @@
 ## 1. Tính năng nổi bật
 
 - **Giao diện hiện đại Sáng / Tối (Light & Dark Mode):** Tông màu chủ đạo **Trắng – Xanh dương đậm – Cam**, sử dụng phông chữ tiếng Việt **Be Vietnam Pro** và **JetBrains Mono** dễ đọc, responsive mượt trên điện thoại, máy tính bảng và máy tính để bàn.
-- **Khởi tạo 8 phân vùng môn học trống:** Các học phần (*Cơ sở Điện tử Công suất, Mạch điện, Điện tử tương tự, Kỹ thuật số, Vi xử lý, Giải tích, Điều khiển tự động, Trường điện từ*) được để trống hoàn toàn (không kèm tài liệu mẫu) để chủ website tự quản lý học liệu thực tế.
+- **Tự quản lý phân vùng theo ý muốn:** Không tạo sẵn các phân vùng rỗng mặc định — chủ website tự tạo phân vùng môn học/học kỳ mới bằng nút **`+ Tạo phân vùng mới`** và xóa phân vùng bất kỳ lúc nào.
 - **Quyền quản trị độc quyền cho Chủ sở hữu (`nguyenkhoa230306-hub`):** Toàn bộ khu vực tải tài liệu lên, tạo/xóa phân vùng và sửa/xóa tài liệu đều bị ẩn và khóa đối với người xem thông thường. Chỉ khi chủ sở hữu bấm nút **`Chủ web`** ở góc phải trên và xác thực bằng **Fine-grained Personal Access Token** có quyền ghi của chính tài khoản `nguyenkhoa230306-hub` thì bảng quản trị mới mở khóa.
 - **Bấm vào là Đọc trực tiếp trên Web (Không cần tải về máy):** Tập trung hỗ trợ gọn gàng các định dạng tài liệu học tập & văn phòng thông dụng (bấm thẳng vào tên tài liệu hoặc nút **Xem trên web**):
   - **PDF (`.pdf`)** — mở ngay trong khung đọc nhúng kèm chế độ Toàn màn hình
@@ -51,15 +51,8 @@
 │       └── utils.js            # Chuẩn hóa tiếng Việt không dấu, Base64 UTF-8, chống XSS
 ├── data/
 │   └── documents.json          # Danh mục metadata các tài liệu (kèm 10 tài liệu mẫu)
-└── docs/                       # Thư mục lưu tệp tài liệu thực tế phân theo từng môn học
-    ├── co-so-dien-tu-cong-suat/
-    ├── mach-dien/
-    ├── dien-tu-tuong-tu/
-    ├── ky-thuat-so/
-    ├── vi-xu-ly/
-    ├── giai-tich/
-    ├── dieu-khien-tu-dong/
-    └── truong-dien-tu/
+└── docs/                       # Thư mục lưu tệp tài liệu theo từng phân vùng bạn tự tạo
+    └── [ten-phan-vung]/
 ```
 
 ---
