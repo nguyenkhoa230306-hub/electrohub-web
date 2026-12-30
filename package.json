@@ -1,0 +1,13 @@
+{
+  "name": "electrohub-goc-hoc-tap-dien-dien-tu",
+  "version": "1.0.0",
+  "description": "ElectroHub – Website lưu trữ, tìm kiếm không dấu và chia sẻ tài liệu ngành Điện - Điện tử trên GitHub Pages",
+  "private": true,
+  "scripts": {
+    "start": "serve . -l 8000",
+    "dev": "serve . -l 8000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

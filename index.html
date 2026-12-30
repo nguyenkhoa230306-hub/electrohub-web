@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ElectroHub – Góc Học Tập Điện - Điện Tử. Lưu tài liệu gọn gàng, ôn tập dễ dàng, tìm kiếm tiếng Việt không dấu và đọc trực tiếp trên web." />
+  <title>ElectroHub – Góc Học Tập Điện - Điện Tử</title>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('electrohub-theme');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Chuyển tới nội dung chính</a>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Trang chủ ElectroHub">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <rect width="36" height="36" rx="10" fill="currentColor" class="brand-icon-bg" />
+            <path d="M6 20.5H11L13.5 13L17.5 24.5L20.5 16L22.5 20.5H30" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+            <path d="M20.5 6L11.5 19.5H17.5L15.2 30L25 16.5H18.8L20.5 6Z" fill="#F97316" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Electro<span class="brand-accent">Hub</span></span>
+          <span class="brand-sub">Điện - Điện Tử</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="#subjects-section" class="nav-link">Phân vùng môn học</a>
+        <a href="#library-section" class="nav-link">Thư viện tài liệu</a>
+        <a href="#upload-section" class="nav-link" id="nav-upload-link" hidden>Tải tài liệu lên</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Nút đăng nhập dành riêng cho Chủ sở hữu website -->
+        <button type="button" class="admin-status-pill" id="owner-login-open-btn" title="Đăng nhập dành riêng cho Chủ sở hữu website">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Chủ web</span>
+        </button>
+
+        <!-- Huy hiệu trạng thái khi Chủ web đã đăng nhập -->
+        <div class="owner-active-bar" id="owner-header-bar" hidden>
+          <a href="#upload-section" class="admin-status-pill is-admin" id="header-owner-badge">
+            <span class="status-dot"></span>
+            <span id="header-owner-label">Chủ web</span>
+          </a>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="header-logout-btn" title="Đăng xuất và xóa token khỏi phiên">
+            Đăng xuất
+          </button>
+        </div>
+
+        <button type="button" class="theme-toggle" id="theme-toggle-btn" aria-label="Chuyển đổi chế độ sáng và tối" title="Đổi giao diện Sáng / Tối">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-toggle-text" id="theme-toggle-text">Tối</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu điều hướng">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-pulse" aria-hidden="true"></span>
+            <span>Không gian lưu trữ &amp; đọc học liệu trực tiếp trên Web</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            ElectroHub – Góc Học Tập <span class="text-highlight">Điện - Điện Tử</span>
+          </h1>
+
+          <p class="hero-slogan">Lưu tài liệu gọn gàng, ôn tập dễ dàng</p>
+
+          <p class="hero-desc">
+            Tra cứu tài liệu theo từng phân vùng học phần và <strong>bấm vào đọc trực tiếp trên trình duyệt mà không cần tải về máy</strong>
+            (hỗ trợ PDF, Word <code>.docx</code>, Excel <code>.xlsx</code>, PowerPoint <code>.pptx</code>, Hình ảnh &amp; Văn bản).
+          </p>
+
+          <form class="hero-search-bar" id="hero-search-form" role="search" aria-label="Tìm kiếm tài liệu từ trang đầu">
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="hero-search-input"
+                class="hero-search-input"
+                placeholder="Gõ có dấu hoặc không dấu để tìm tài liệu..."
+                autocomplete="off"
+                aria-label="Nhập từ khóa tìm kiếm tài liệu"
+              />
+              <button type="button" class="search-clear-btn" id="hero-search-clear" hidden aria-label="Xóa từ khóa tìm kiếm">×</button>
+            </div>
+            <div class="hero-cta-group">
+              <button type="submit" class="btn btn-primary hero-find-btn">Tìm kiếm tài liệu</button>
+              <a href="#upload-section" class="btn btn-accent hero-upload-btn" id="hero-upload-cta" hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Tải tài liệu lên</span>
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-illustration-frame">
+            <img
+              src="./assets/img/hero-illustration.svg"
+              alt="Minh họa máy hiện sóng hiển thị dạng sóng sin và xung PWM cùng bo mạch vi điều khiển và sổ tay mạch điện RLC"
+              width="640"
+              height="460"
+              class="hero-img"
+            />
+            <div class="floating-chip chip-top">
+              <span class="chip-dot chip-dot-orange"></span>
+              <span>Đọc trực tiếp PDF • Word (.docx) • Excel (.xlsx) • Slide • Ảnh</span>
+            </div>
+            <div class="floating-chip chip-bottom">
+              <span class="chip-dot chip-dot-blue"></span>
+              <span>Phân vùng khoa học • Tìm tiếng Việt không dấu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partitions & Subjects Directory Section -->
+    <section class="section" id="subjects-section" aria-labelledby="subjects-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">PHÂN VÙNG HỌC LIỆU</span>
+            <h2 id="subjects-heading" class="section-title">Danh mục môn học &amp; Phân vùng lưu trữ</h2>
+            <p class="section-subtitle">Chọn một phân vùng môn học để xem các tài liệu bên trong.</p>
+          </div>
+          <div class="section-header-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="reset-subject-btn" hidden>
+              Xem tất cả phân vùng
+            </button>
+            <!-- Chỉ hiển thị cho Chủ sở hữu website -->
+            <button type="button" class="btn btn-accent btn-sm" id="open-partition-modal-btn" hidden>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Tạo phân vùng mới</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="subjects-grid" id="subjects-grid" role="list">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Document Library Section -->
+    <section class="section section-alt" id="library-section" aria-labelledby="library-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">THƯ VIỆN TÀI LIỆU</span>
+            <h2 id="library-heading" class="section-title">Danh sách tài liệu</h2>
+            <p class="section-subtitle">Bấm vào tên tài liệu hoặc nút <strong>Xem trên web</strong> để mở đọc ngay không cần tải về máy.</p>
+          </div>
+          <div class="library-stats-badge" id="total-docs-badge">0 tài liệu</div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="library-toolbar" role="region" aria-label="Bộ lọc thư viện tài liệu">
+          <div class="toolbar-row-main">
+            <div class="library-search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="library-search-input"
+                placeholder="Tìm theo tên, phân vùng môn học hoặc loại tài liệu (hỗ trợ gõ không dấu)..."
+                autocomplete="off"
+                aria-label="Tìm kiếm trong thư viện tài liệu"
+              />
+            </div>
+
+            <div class="toolbar-selects">
+              <div class="select-group">
+                <label for="filter-subject" class="sr-only">Lọc theo phân vùng / môn học</label>
+                <select id="filter-subject" class="form-select">
+                  <option value="all">Tất cả phân vùng / môn</option>
+                </select>
+              </div>
+
+              <div class="select-group">
+                <label for="filter-type" class="sr-only">Lọc theo loại tài liệu</label>
+                <select id="filter-type" class="form-select">
+                  <option value="all">Tất cả phân loại</option>
+                  <option value="bai-giang">Bài giảng</option>
+                  <option value="bai-tap">Bài tập</option>
+                  <option value="de-thi">Đề thi</option>
+                  <option value="bao-cao">Báo cáo</option>
+                  <option value="mo-phong">Tài liệu tham khảo</option>
+                </select>
+              </div>
+
+              <div class="select-group">
+                <label for="sort-order" class="sr-only">Sắp xếp tài liệu</label>
+                <select id="sort-order" class="form-select">
+                  <option value="newest">Mới đăng nhất</option>
+                  <option value="oldest">Cũ nhất trước</option>
+                  <option value="title-asc">Tên A → Z</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar-row-sub">
+            <div class="type-pills" id="type-pills" role="group" aria-label="Lọc nhanh theo loại tài liệu">
+              <button type="button" class="type-pill active" data-type="all">Tất cả</button>
+              <button type="button" class="type-pill" data-type="bai-giang">Bài giảng</button>
+              <button type="button" class="type-pill" data-type="bai-tap">Bài tập</button>
+              <button type="button" class="type-pill" data-type="de-thi">Đề thi</button>
+              <button type="button" class="type-pill" data-type="bao-cao">Báo cáo</button>
+              <button type="button" class="type-pill" data-type="mo-phong">Tài liệu tham khảo</button>
+            </div>
+
+            <div class="filter-summary">
+              <span id="results-count-text">Đang hiển thị 0 / 0 tài liệu</span>
+              <button type="button" class="btn-link" id="clear-filters-btn" hidden>Xóa bộ lọc</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Documents Grid -->
+        <div class="documents-grid" id="documents-grid">
+          <!-- Rendered by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3 id="empty-state-title">Kho lưu trữ đang ở chế độ Riêng tư</h3>
+          <p id="empty-state-desc">Vui lòng đăng nhập quyền Chủ sở hữu để mở khóa phân vùng, xem và tải tài liệu lên.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="empty-owner-login-btn">Đăng nhập Chủ sở hữu</button>
+            <button type="button" class="btn btn-outline" id="empty-reset-btn" hidden>Xem tất cả phân vùng</button>
+            <a href="#upload-section" class="btn btn-accent" id="empty-owner-upload-btn" hidden>Tải tài liệu đầu tiên lên</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Owner-Only Upload & Management Section (Completely hidden for non-owners!) -->
+    <section class="section" id="upload-section" aria-labelledby="upload-heading" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">KHU VỰC CHỦ SỞ HỮU WEBSITE</span>
+            <h2 id="upload-heading" class="section-title">Tải tài liệu lên &amp; Quản lý phân vùng</h2>
+            <p class="section-subtitle">
+              Chỉ tài khoản chủ sở hữu đã xác thực mới nhìn thấy và sử dụng được bảng quản trị này.
+            </p>
+          </div>
+        </div>
+
+        <div class="upload-layout">
+          <!-- Drag & Drop Upload Form -->
+          <div class="card upload-card">
+            <form id="upload-form" novalidate>
+              <div class="form-group">
+                <label for="upload-file-input" class="form-label">Tệp tài liệu <span class="req">*</span> (Tối đa 25 MB)</label>
+                <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Kéo thả tệp vào đây hoặc nhấn để chọn tệp">
+                  <input
+                    type="file"
+                    id="upload-file-input"
+                    class="sr-only-file"
+                    accept=".pdf,.docx,.xlsx,.pptx,.txt,.md,.csv,.tsv,.png,.jpg,.jpeg,.webp,.gif,.svg,.bmp"
+                  />
+                  <div class="drop-zone-content" id="drop-zone-prompt">
+                    <div class="drop-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                    </div>
+                    <p class="drop-title">Kéo thả tệp tài liệu vào đây hoặc <span class="text-accent-link">chọn từ máy tính</span></p>
+                    <p class="drop-hint">Đọc trực tiếp trên web: PDF (.pdf), Word (.docx), Excel (.xlsx, .csv), PowerPoint (.pptx), Hình ảnh (.png, .jpg) &amp; Văn bản (.txt, .md)</p>
+                  </div>
+
+                  <div class="selected-file-card" id="selected-file-card" hidden>
+                    <div class="selected-file-info">
+                      <span class="file-ext-badge" id="selected-file-ext">PDF</span>
+                      <div class="selected-file-text">
+                        <strong id="selected-file-name">ten-file.pdf</strong>
+                        <span id="selected-file-size">0 KB</span>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="remove-file-btn" aria-label="Bỏ chọn tệp này">Đổi tệp</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- File Size / Duplicate Warning Banner -->
+              <div class="upload-alert" id="upload-alert" hidden role="alert">
+                <div class="upload-alert-message" id="upload-alert-message"></div>
+                <label class="overwrite-confirm-label" id="overwrite-confirm-wrap" hidden>
+                  <input type="checkbox" id="confirm-overwrite-checkbox" />
+                  <span>Tôi xác nhận muốn ghi đè tệp trùng tên này trong phân vùng.</span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="upload-title" class="form-label">Tiêu đề tài liệu <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="upload-title"
+                  class="form-input"
+                  maxlength="160"
+                  placeholder="Ví dụ: Bài giảng Chương 1 - Chỉnh lưu có điều khiển"
+                  required
+                />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <div class="label-with-action">
+                    <label for="upload-subject" class="form-label">Phân vùng / Môn học <span class="req">*</span></label>
+                    <button type="button" class="btn-link btn-xs" id="upload-add-partition-btn">+ Tạo phân vùng mới</button>
+                  </div>
+                  <select id="upload-subject" class="form-select" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="upload-type" class="form-label">Loại tài liệu <span class="req">*</span></label>
+                  <select id="upload-type" class="form-select" required>
+                    <option value="bai-giang">Bài giảng</option>
+                    <option value="bai-tap">Bài tập</option>
+                    <option value="de-thi">Đề thi</option>
+                    <option value="bao-cao">Báo cáo</option>
+                    <option value="mo-phong">Tài liệu tham khảo</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="upload-description" class="form-label">Mô tả ngắn (Tùy chọn)</label>
+                <textarea
+                  id="upload-description"
+                  class="form-textarea"
+                  rows="3"
+                  maxlength="420"
+                  placeholder="Ghi chú ngắn về nội dung tài liệu..."
+                ></textarea>
+              </div>
+
+              <div class="commit-preview-bar">
+                <span>Đường dẫn lưu trữ:</span>
+                <code id="commit-path-preview">docs/co-so-dien-tu-cong-suat/[ten-tep]</code>
+              </div>
+
+              <div class="upload-actions">
+                <button type="submit" class="btn btn-accent btn-lg btn-full" id="upload-submit-btn">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span id="upload-submit-label">Tải tài liệu lên Website</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Owner Session Status & Commit Log -->
+          <aside class="card auth-card" aria-labelledby="owner-panel-title">
+            <div class="card-header-badge">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Phiên Chủ sở hữu đã xác thực</span>
+            </div>
+
+            <h3 id="owner-panel-title" class="card-title">Thông tin kho lưu trữ</h3>
+
+            <div class="active-session-box">
+              <div class="session-mode-badge" id="session-mode-badge">Chủ sở hữu đã xác thực</div>
+              <dl class="session-meta">
+                <div>
+                  <dt>Chủ sở hữu:</dt>
+                  <dd class="font-mono" id="session-owner-display">nguyenkhoa230306-hub</dd>
+                </div>
+                <div>
+                  <dt>Kho lưu trữ:</dt>
+                  <dd id="session-repo-display" class="font-mono">electrohub-docs</dd>
+                </div>
+                <div>
+                  <dt>Nhánh:</dt>
+                  <dd id="session-branch-display" class="font-mono">main</dd>
+                </div>
+                <div>
+                  <dt>Bảo mật phiên:</dt>
+                  <dd><code>sessionStorage</code> (Tự xóa khi đóng tab)</dd>
+                </div>
+              </dl>
+              <button type="button" class="btn btn-danger-outline btn-full" id="admin-logout-btn">
+                Đăng xuất quyền Chủ sở hữu
+              </button>
+            </div>
+
+            <div class="api-log-panel">
+              <div class="api-log-header">
+                <span>Nhật ký đồng bộ</span>
+                <button type="button" class="btn-link btn-xs" id="clear-api-log-btn">Xóa nhật ký</button>
+              </div>
+              <ul class="api-log-list" id="api-log-list" aria-live="polite">
+                <li class="api-log-empty">Sẵn sàng nhận thao tác tải lên từ chủ sở hữu.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="brand-logo footer-logo">
+          <span class="brand-name">Electro<span class="brand-accent">Hub</span></span>
+        </div>
+        <p class="footer-intro">
+          Không gian lưu trữ theo phân vùng, tra cứu không dấu và đọc học liệu trực tiếp trên trình duyệt dành cho ngành Kỹ thuật Điện - Điện tử.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Điều hướng nhanh</h4>
+        <ul>
+          <li><a href="#subjects-section">Phân vùng môn học</a></li>
+          <li><a href="#library-section">Thư viện tài liệu</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact-col">
+        <h4>Liên hệ</h4>
+        <ul>
+          <li>
+            <a href="mailto:nguyenkhoa230306@gmail.com">
+              Email: nguyenkhoa230306@gmail.com
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="footer-copy">ElectroHub – Góc Học Tập Điện - Điện Tử</p>
+      <p class="footer-credit">Thiết kế bởi Nguyễn Khoa</p>
+    </div>
+  </footer>
+
+  <!-- Owner Login Modal -->
+  <div class="modal-backdrop" id="owner-auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="owner-auth-title">
+    <div class="modal-container modal-md">
+      <div class="modal-header">
+        <h3 id="owner-auth-title" class="modal-title">Đăng nhập Chủ sở hữu Website</h3>
+        <button type="button" class="modal-close-btn" id="owner-auth-close-btn" aria-label="Đóng hộp thoại đăng nhập">×</button>
+      </div>
+      <form id="admin-login-form" class="modal-body" autocomplete="off">
+        <p class="card-desc" style="margin-bottom:16px;">
+          Chỉ chủ sở hữu website (<strong>nguyenkhoa230306-hub</strong>) có mã <strong>Fine-grained Personal Access Token</strong> quyền <code>Contents: Read and write</code> mới có thể đăng nhập để tạo phân vùng và tải tài liệu lên.
+        </p>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="gh-owner" class="form-label">Chủ sở hữu</label>
+            <input type="text" id="gh-owner" class="form-input font-mono" value="nguyenkhoa230306-hub" readonly />
+          </div>
+          <div class="form-group">
+            <label for="gh-repo" class="form-label">Kho dữ liệu Private <span class="req">*</span></label>
+            <input type="text" id="gh-repo" class="form-input font-mono" value="electrohub-docs" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="gh-branch" class="form-label">Nhánh (Branch)</label>
+          <input type="text" id="gh-branch" class="form-input font-mono" value="main" required />
+        </div>
+
+        <div class="form-group">
+          <label for="gh-token" class="form-label">Fine-grained Token của chủ sở hữu <span class="req">*</span></label>
+          <input
+            type="password"
+            id="gh-token"
+            class="form-input font-mono"
+            placeholder="github_pat_..."
+            autocomplete="new-password"
+            spellcheck="false"
+            required
+          />
+          <small class="form-hint">Token chỉ lưu tạm thời trong <code>sessionStorage</code> của trình duyệt, tự xóa sạch khi đóng tab hoặc bấm Đăng xuất.</small>
+        </div>
+
+        <details style="margin-bottom:14px;font-size:0.84rem;color:var(--text-secondary);background:var(--bg-alt);padding:10px 12px;border-radius:8px;border:1px solid var(--border-color);">
+          <summary style="cursor:pointer;font-weight:700;color:var(--primary);">Hướng dẫn tạo nhanh Token cho kho Private (30 giây)</summary>
+          <ol style="margin:8px 0 0;padding-left:18px;display:grid;gap:4px;">
+            <li>Mở trang <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;font-weight:600;">Tạo Fine-grained Token trên GitHub</a>.</li>
+            <li>Mục <strong>Repository access</strong>: chọn <em>Only select repositories</em> → chọn kho Private <code>electrohub-docs</code>.</li>
+            <li>Mục <strong>Permissions → Repository permissions → Contents</strong>: chọn <strong>Read and write</strong> → bấm <em>Generate token</em> và dán mã vào ô trên.</li>
+          </ol>
+        </details>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="owner-auth-cancel-btn">Đóng</button>
+          <button type="submit" class="btn btn-primary" id="admin-connect-btn">Xác thực Chủ sở hữu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Custom Partition Modal (Owner Only) -->
+  <div class="modal-backdrop" id="partition-modal" hidden role="dialog" aria-modal="true" aria-labelledby="partition-modal-title">
+    <div class="modal-container modal-md">
+      <div class="modal-header">
+        <h3 id="partition-modal-title" class="modal-title">Tạo phân vùng lưu trữ mới</h3>
+        <button type="button" class="modal-close-btn" id="partition-close-btn" aria-label="Đóng hộp thoại tạo phân vùng">×</button>
+      </div>
+      <form id="partition-form" class="modal-body">
+        <div class="form-group">
+          <label for="partition-name-input" class="form-label">Tên phân vùng / Môn học <span class="req">*</span></label>
+          <input
+            type="text"
+            id="partition-name-input"
+            class="form-input"
+            maxlength="80"
+            placeholder="Ví dụ: Đồ án Điện tử Công suất, Tài liệu Học kỳ 2..."
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="partition-icon-select" class="form-label">Biểu tượng phân vùng</label>
+          <select id="partition-icon-select" class="form-select">
+            <option value="folder">Thư mục phân vùng</option>
+            <option value="bolt">Năng lượng &amp; Điện tử công suất</option>
+            <option value="chip">Vi mạch &amp; Điều khiển</option>
+            <option value="wave">Dạng sóng &amp; Mạch điện</option>
+            <option value="book">Giáo trình &amp; Đề cương</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="partition-desc-input" class="form-label">Mô tả phân vùng (Tùy chọn)</label>
+          <textarea
+            id="partition-desc-input"
+            class="form-textarea"
+            rows="2"
+            maxlength="200"
+            placeholder="Ghi chú ngắn cho phân vùng lưu trữ này..."
+          ></textarea>
+        </div>
+
+        <div class="commit-preview-bar">
+          <span>Thư mục phân vùng:</span>
+          <code id="partition-slug-preview">docs/phan-vung-moi/</code>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="partition-cancel-btn">Hủy</button>
+          <button type="submit" class="btn btn-accent" id="partition-save-btn">Tạo phân vùng ngay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- In-Web Document Reader / Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-container modal-xl" id="preview-modal-container">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-badges">
+            <span class="badge badge-format" id="preview-format-badge">PDF</span>
+            <span class="badge badge-subject" id="preview-subject-badge">Môn học</span>
+          </div>
+          <h3 id="preview-modal-title" class="modal-title">Xem tài liệu trên web</h3>
+        </div>
+
+        <div class="modal-header-actions">
+          <div class="zoom-controls" id="preview-zoom-controls" hidden>
+            <button type="button" class="btn btn-ghost btn-sm" id="zoom-out-btn" title="Thu nhỏ">−</button>
+            <span class="zoom-level" id="zoom-level-text">100%</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="zoom-in-btn" title="Phóng to">+</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="zoom-reset-btn" title="Mặc định">1:1</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="rotate-img-btn" title="Xoay ảnh 90 độ">↻ Xoay</button>
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" id="preview-fullscreen-btn" title="Phóng rộng toàn khung nhìn">
+            Toàn màn hình
+          </button>
+
+          <button type="button" class="btn btn-outline btn-sm" id="preview-download-btn" title="Tải bản sao về máy tính nếu cần">
+            Tải về máy
+          </button>
+
+          <button type="button" class="modal-close-btn" id="preview-close-btn" aria-label="Đóng cửa sổ đọc tài liệu">×</button>
+        </div>
+      </div>
+
+      <div class="modal-body preview-body" id="preview-modal-body">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Document Metadata Modal (Owner Only) -->
+  <div class="modal-backdrop" id="edit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-container modal-md">
+      <div class="modal-header">
+        <h3 id="edit-modal-title" class="modal-title">Chỉnh sửa thông tin &amp; Phân vùng</h3>
+        <button type="button" class="modal-close-btn" id="edit-close-btn" aria-label="Đóng cửa sổ chỉnh sửa">×</button>
+      </div>
+      <form id="edit-form" class="modal-body">
+        <input type="hidden" id="edit-doc-id" />
+        <div class="form-group">
+          <label for="edit-title" class="form-label">Tiêu đề tài liệu <span class="req">*</span></label>
+          <input type="text" id="edit-title" class="form-input" maxlength="160" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="edit-subject" class="form-label">Phân vùng / Môn học <span class="req">*</span></label>
+            <select id="edit-subject" class="form-select" required></select>
+          </div>
+          <div class="form-group">
+            <label for="edit-type" class="form-label">Loại tài liệu <span class="req">*</span></label>
+            <select id="edit-type" class="form-select" required>
+              <option value="bai-giang">Bài giảng</option>
+              <option value="bai-tap">Bài tập</option>
+              <option value="de-thi">Đề thi</option>
+              <option value="bao-cao">Báo cáo</option>
+              <option value="mo-phong">Tài liệu tham khảo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-description" class="form-label">Mô tả ngắn</label>
+          <textarea id="edit-description" class="form-textarea" rows="3" maxlength="420"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="edit-cancel-btn">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="edit-save-btn">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal (Owner Only) -->
+  <div class="modal-backdrop" id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-container modal-sm">
+      <div class="modal-header">
+        <h3 id="delete-modal-title" class="modal-title text-danger">Xác nhận xóa tài liệu</h3>
+        <button type="button" class="modal-close-btn" id="delete-close-btn" aria-label="Đóng hộp thoại xóa">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-confirm-text">
+          Bạn có chắc chắn muốn xóa tài liệu <strong id="delete-doc-title">...</strong>?
+        </p>
+        <p class="delete-path-note">
+          Đường dẫn: <code id="delete-doc-path">docs/...</code>
+        </p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="delete-cancel-btn">Giữ lại</button>
+          <button type="button" class="btn btn-danger" id="delete-confirm-btn">Xác nhận xóa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
