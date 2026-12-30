@@ -1014,6 +1014,72 @@ html[data-theme="dark"] .type-pill.active {
 }
 
 /* Document Cards Grid */
+.subfolders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.subfolder-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.subfolder-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+.subfolder-card.active {
+  border-color: var(--orange-500);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
+}
+.subfolder-card-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.subfolder-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.subfolder-card.active .subfolder-icon {
+  color: var(--accent);
+}
+.subfolder-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.subfolder-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.subfolder-card.active .subfolder-count {
+  background: var(--orange-500);
+  color: #ffffff;
+}
+
 .documents-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

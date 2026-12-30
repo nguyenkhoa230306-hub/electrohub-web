@@ -108,6 +108,7 @@ const dom = {
   typePills: document.getElementById('type-pills'),
   resultsCountText: document.getElementById('results-count-text'),
   clearFiltersBtn: document.getElementById('clear-filters-btn'),
+  partitionSubfolders: document.getElementById('partition-subfolders'),
   documentsGrid: document.getElementById('documents-grid'),
   emptyState: document.getElementById('empty-state'),
   emptyStateTitle: document.getElementById('empty-state-title'),
@@ -416,7 +417,59 @@ function getFilteredDocuments() {
   return filtered;
 }
 
+function renderPartitionSubfolders() {
+  if (state.selectedSubject === 'all' || !getOwnerSession()) {
+    dom.partitionSubfolders.hidden = true;
+    dom.partitionSubfolders.innerHTML = '';
+    return;
+  }
+
+  const docsInPart = state.documents.filter((d) => d.subject === state.selectedSubject);
+  if (docsInPart.length === 0) {
+    dom.partitionSubfolders.hidden = true;
+    dom.partitionSubfolders.innerHTML = '';
+    return;
+  }
+
+  const typeCounts = {};
+  for (const d of docsInPart) {
+    typeCounts[d.type] = (typeCounts[d.type] || 0) + 1;
+  }
+
+  const orderedTypes = ['de-thi', 'bai-giang', 'bai-tap', 'bai-tap-lon', 'bao-cao', 'mo-phong'];
+  const activeTypes = orderedTypes.filter((t) => (typeCounts[t] || 0) > 0);
+  if (activeTypes.length <= 1) {
+    dom.partitionSubfolders.hidden = true;
+    dom.partitionSubfolders.innerHTML = '';
+    return;
+  }
+
+  const folderIcon = `<svg class="subfolder-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`;
+
+  const allCard = `
+    <button type="button" class="subfolder-card${state.selectedType === 'all' ? ' active' : ''}" data-subfolder-type="all">
+      <span class="subfolder-card-left">${folderIcon}<span class="subfolder-name">Tất cả mục</span></span>
+      <span class="subfolder-count">${docsInPart.length}</span>
+    </button>
+  `;
+
+  const typeCards = activeTypes
+    .map(
+      (t) => `
+      <button type="button" class="subfolder-card${state.selectedType === t ? ' active' : ''}" data-subfolder-type="${escapeHTML(t)}">
+        <span class="subfolder-card-left">${folderIcon}<span class="subfolder-name">${escapeHTML(DOC_TYPES[t] || t)}</span></span>
+        <span class="subfolder-count">${typeCounts[t]}</span>
+      </button>
+    `
+    )
+    .join('');
+
+  dom.partitionSubfolders.innerHTML = `${allCard}${typeCards}`;
+  dom.partitionSubfolders.hidden = false;
+}
+
 function renderDocumentsLibrary() {
+  renderPartitionSubfolders();
   const allPartitions = getAllPartitions();
   const isOwner = Boolean(getOwnerSession());
   const filtered = getFilteredDocuments();
@@ -1042,6 +1095,13 @@ function bindEvents() {
     const pill = e.target.closest('.type-pill');
     if (!pill) return;
     state.selectedType = pill.dataset.type || 'all';
+    renderDocumentsLibrary();
+  });
+
+  dom.partitionSubfolders.addEventListener('click', (e) => {
+    const card = e.target.closest('.subfolder-card');
+    if (!card) return;
+    state.selectedType = card.dataset.subfolderType || 'all';
     renderDocumentsLibrary();
   });
 
